@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rescata · Agentes contra el desperdicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="34" height="34"><circle cx="16" cy="16" r="15" fill="var(--verde)"/><path d="M9 17c3-7 11-9 15-8-1 5-4 12-12 12-1 0-2 0-3-1 2-2 5-4 8-5-4 1-6 2-8 2z" fill="var(--crema)"/></svg>
+    </span>
+    <div>
+      <h1>Rescata</h1>
+      <p class="lema">Agentes de IA que rescatan comida y la llevan a quien la necesita · AMG</p>
+    </div>
+  </div>
+  <div class="acciones">
+    <span class="ods ods2" title="ODS 2 Hambre cero">ODS 2</span>
+    <span class="ods ods12" title="ODS 12 Producción y consumo responsables">ODS 12</span>
+    <span id="motor" class="motor">…</span>
+    <button id="reiniciar" class="btn-sec" title="Reinicia los datos de la demo">Reiniciar demo</button>
+  </div>
+</header>
+
+<section class="kpis" aria-label="Impacto acumulado">
+  <div class="kpi"><span class="valor" id="k-kg">0</span><span class="etq">kg rescatados</span></div>
+  <div class="kpi"><span class="valor" id="k-comidas">0</span><span class="etq">comidas estimadas</span></div>
+  <div class="kpi"><span class="valor" id="k-co2">0</span><span class="etq">kg CO₂e evitados</span></div>
+  <div class="kpi"><span class="valor" id="k-rec">0</span><span class="etq">receptores beneficiados</span></div>
+  <div class="kpi"><span class="valor" id="k-ent">0</span><span class="etq">kg ya entregados</span></div>
+</section>
+
+<main class="rejilla">
+  <section class="panel" aria-labelledby="t-reporte">
+    <h2 id="t-reporte">1 · Reporta un excedente</h2>
+    <p class="ayuda">Escribe como lo harías por WhatsApp. Los agentes entienden lenguaje natural.</p>
+    <div class="ejemplos" id="ejemplos"></div>
+    <form id="form">
+      <textarea id="mensaje" rows="5" placeholder="Ej. Soy Panadería La Espiga en Chapultepec, tengo 15 kg de pan dulce que vence hoy en la noche…" required></textarea>
+      <button id="enviar" class="btn">Enviar a los agentes</button>
+    </form>
+    <div id="resumen" class="resumen" hidden></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-agentes">
+    <h2 id="t-agentes">2 · Agentes en acción</h2>
+    <ol id="pasos" class="pasos"><li class="vacio">Aquí verás a cada agente razonar y actuar en tiempo real.</li></ol>
+  </section>
+
+  <section class="panel mapa-panel" aria-labelledby="t-mapa">
+    <h2 id="t-mapa">3 · Ruta de rescate</h2>
+    <div id="mapa" role="img" aria-label="Mapa de donantes, receptores y voluntarios"></div>
+    <div class="leyenda"><span><i class="pt don"></i>Donante</span><span><i class="pt rec"></i>Receptor</span><span><i class="pt vol"></i>Voluntario</span></div>
+  </section>
+</main>
+
+<section class="panel abajo">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="entregas">Entregas</button>
+    <button role="tab" aria-selected="false" data-tab="receptores">Receptores y necesidades</button>
+    <button role="tab" aria-selected="false" data-tab="notifs">Notificaciones</button>
+  </div>
+  <div id="tab-entregas" class="tab"></div>
+  <div id="tab-receptores" class="tab" hidden></div>
+  <div id="tab-notifs" class="tab" hidden></div>
+</section>
+
+<footer class="pie">Prototipo académico · Hackathon Agéntico SoftwareChido 2026B · Organizaciones y personas de la demo son ficticias · Factores de impacto estimados.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+@startuml componentes
+node "Navegador" {
+  [UI web (index.html, app.js)] as UI
+  [Leaflet + OSM] as MAP
+}
+node "Servidor Python" {
+  [API REST FastAPI] as API
+  component "Agentes" {
+    [CoordinadorOpenAI] as CO
+    [CoordinadorClaude] as CC
+    [CoordinadorLocal] as CL
+  }
+  [Herramientas especialistas\n(Recepción, Inocuidad, Emparejamiento,\nLogística, Comunicación, Impacto)] as H
+  [Modelo de dominio + Almacén] as M
+  [Datos semilla AMG] as DS
+}
+cloud "OpenAI API\ngpt-5.4-mini" as AI
+cloud "Claude API\n(alternativa)" as AI2
+UI --> API : HTTP JSON / NDJSON
+UI --> MAP
+API --> CO
+API --> CC
+API --> CL
+CO --> AI : Chat Completions + tools
+CC --> AI2 : Messages API + tools
+CO --> H
+CC --> H
+CL --> H
+H --> M
+M --> DS
+@enduml

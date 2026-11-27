@@ -1,0 +1,35 @@
+@startuml secuencia_cu1
+autonumber
+actor Donante as D
+participant "UI web" as UI
+participant "API FastAPI" as API
+participant CoordinadorOpenAI as C
+participant "OpenAI API" as L
+participant Herramientas as H
+D -> UI : mensaje en lenguaje natural
+UI -> API : POST /api/donaciones
+API -> C : ejecutar(mensaje)
+C -> L : chat.completions.create(system, tools)
+L --> C : tool_call registrar_donacion
+C -> H : registrar_donacion
+L --> C : tool_call verificar_inocuidad
+C -> H : verificar_inocuidad
+L --> C : tool_call buscar_receptores
+C -> H : buscar_receptores
+L --> C : tool_call asignar_receptores (700 kg -> R3)
+C -> H : asignar_receptores
+H --> C : ERROR capacidad, "Divide la donación"
+C -> L : role=tool {error}
+L --> C : tool_call asignar_receptores (dividido)
+C -> H : asignar_receptores OK
+L --> C : tool_call programar_recoleccion
+C -> H : programar_recoleccion
+L --> C : tool_call enviar_notificaciones
+C -> H : enviar_notificaciones
+L --> C : tool_call calcular_impacto
+C -> H : calcular_impacto
+L --> C : respuesta final + resumen
+C --> API : eventos (NDJSON)
+API --> UI : pasos en vivo + fin
+UI --> D : resumen, mapa, KPIs
+@enduml

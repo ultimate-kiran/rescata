@@ -1,0 +1,31 @@
+@startuml casos_de_uso
+left to right direction
+skinparam packageStyle rectangle
+actor "Donante" as D
+actor "Receptor" as R
+actor "Voluntario" as V
+actor "Coordinador de la red" as C
+actor "OpenAI API\n<<sistema externo>>" as AI
+rectangle "Rescata" {
+  usecase "CU1 Reportar excedente\nen lenguaje natural" as CU1
+  usecase "CU2 Verificar inocuidad" as CU2
+  usecase "CU3 Emparejar receptores" as CU3
+  usecase "CU4 Programar recolección" as CU4
+  usecase "CU5 Notificar actores" as CU5
+  usecase "CU6 Actualizar necesidades\ny capacidad" as CU6
+  usecase "CU7 Consultar impacto y mapa" as CU7
+  usecase "CU8 Confirmar entrega" as CU8
+}
+D --> CU1
+CU1 ..> CU2 : <<include>>
+CU1 ..> CU3 : <<include>>
+CU1 ..> CU4 : <<include>>
+CU1 ..> CU5 : <<include>>
+CU1 --> AI
+R --> CU6
+R --> CU8
+V --> CU8
+CU5 --> R
+CU5 --> V
+C --> CU7
+@enduml

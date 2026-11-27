@@ -1,0 +1,83 @@
+@startuml clases
+interface Coordinador {
++motor: str
++ejecutar(alm, mensaje): Iterator<Evento>
+}
+class CoordinadorOpenAI {
+-cliente: OpenAI
+}
+class CoordinadorClaude {
+-cliente: Anthropic
+}
+class CoordinadorLocal {
+-interpretar_mensaje(texto): dict
+-repartir(don, candidatos): list
+}
+Coordinador <|.. CoordinadorOpenAI
+Coordinador <|.. CoordinadorClaude
+Coordinador <|.. CoordinadorLocal
+class Herramientas <<module>> {
+  +registrar_donacion()
++verificar_inocuidad()
++buscar_receptores()
++asignar_receptores()
+  +programar_recoleccion()
++enviar_notificaciones()
++calcular_impacto()
++confirmar_entrega()
+}
+CoordinadorOpenAI ..> Herramientas
+CoordinadorClaude ..> Herramientas
+CoordinadorLocal ..> Herramientas
+class Almacen {
++capacidad_restante(id): float
++impacto_total(): dict
++reiniciar()
+}
+class Donacion {
++id
++donante
++zona
++coords
++estado
++justificacion
++kg_aptos(): float
+}
+class Alimento {
++nombre
++categoria
++cantidad_kg
++horas_para_caducar
++apto
++motivo
+}
+class Asignacion {
++receptor_id
++items
++voluntario_id
++distancia_km
++eta_min
++ruta
++entregada
++kg(): float
+}
+class Receptor {
++capacidad_kg_dia
++tiene_refrigeracion
++necesidades
++prioridad
+}
+class Voluntario {
++vehiculo
++refrigerado
++capacidad_kg
+}
+Herramientas ..> Almacen
+Almacen "1" o-- "*" Donacion
+Almacen "1" o-- "*" Receptor
+Almacen "1" o-- "*" Voluntario
+Donacion "1" *-- "1..*" Alimento
+Donacion "1" *-- "0..*" Asignacion
+Asignacion "*" --> "1" Receptor
+Asignacion "*" --> "0..1" Voluntario
+@enduml
